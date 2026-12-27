@@ -1,12 +1,12 @@
 # ViewKit
 
-PluriView [![PluriView version](https://img.shields.io/github/v/release/Mr-Aurevo-X/PluriView-Releases?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest) · CryptoView [![CryptoView version](https://img.shields.io/github/v/release/Mr-Aurevo-X/CryptoView-Releases?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/CryptoView-Releases/releases/latest) · GamingView [![GamingView version](https://img.shields.io/github/v/release/Mr-Aurevo-X/GamingView-Releases?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/GamingView-Releases/releases/latest)
+PluriView [![PluriView version](https://img.shields.io/github/v/release/MrAurevo/PluriView-Releases?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/PluriView-Releases/releases/latest) · CryptoView [![CryptoView version](https://img.shields.io/github/v/release/MrAurevo/CryptoView-Releases?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/CryptoView-Releases/releases/latest) · GamingView [![GamingView version](https://img.shields.io/github/v/release/MrAurevo/GamingView-Releases?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/GamingView-Releases/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 [![Platform: Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-555?style=flat-square)](#download)
 
 Source code of the Mr-Aurevo-X "View" apps: **PluriView**, **CryptoView** and **GamingView**. Three local Windows news readers with the same approach: a neutral read, visible sources, nothing that does not come from them. They read public feeds, group articles about the same story, and show whether a story was cross-checked by at least two distinct outlets. They do not write, summarise or rank the news, and they give no investment advice.
 
-![PluriView](https://raw.githubusercontent.com/Mr-Aurevo-X/PluriView-Releases/main/docs/screenshots/ui.png)
+![PluriView](https://raw.githubusercontent.com/MrAurevo/PluriView-Releases/main/docs/screenshots/ui.png)
 
 ## Features
 
@@ -103,9 +103,9 @@ Update by installing the newer bundle the same way (`flatpak install --user --re
 
 Official builds are only the releases of:
 
-- [PluriView-Releases](https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest)
-- [CryptoView-Releases](https://github.com/Mr-Aurevo-X/CryptoView-Releases/releases/latest)
-- [GamingView-Releases](https://github.com/Mr-Aurevo-X/GamingView-Releases/releases/latest)
+- [PluriView-Releases](https://github.com/MrAurevo/PluriView-Releases/releases/latest)
+- [CryptoView-Releases](https://github.com/MrAurevo/CryptoView-Releases/releases/latest)
+- [GamingView-Releases](https://github.com/MrAurevo/GamingView-Releases/releases/latest)
 
 Windows 10 or 11, x64, with WebView2 (already present on an up-to-date Windows). The installers are not code-signed: SmartScreen may ask you to choose "Run anyway".
 
@@ -193,4 +193,4 @@ Each app also ships `TERMS.md`, `PRIVACY.md`, `SECURITY.md` and `THIRD_PARTY_NOT
 
 ---
 
-[mr-aurevo-x.github.io](https://mr-aurevo-x.github.io)
+[mraurevo.com](https://mraurevo.com)
