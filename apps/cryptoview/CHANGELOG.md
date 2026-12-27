@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.4
+
+- The title bar shows the app name and version.
+- The author's name is now shown as Mr-Aurevo.
+- Updates: release pages are also accepted from the project's new GitHub home, MrAurevo. Install this version to keep getting update notices after the move.
+
 ## 0.5.3
 
 - New app icon.

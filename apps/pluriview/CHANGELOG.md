@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.3
+
+- The title bar shows the app name and version.
+- The author's name is now shown as Mr-Aurevo.
+- Updates: installer links are also accepted from the project's new GitHub home, MrAurevo, so the update notice still opens the page of the new version after the move.
+
 ## 2.2.2
 
 - New app icon.
