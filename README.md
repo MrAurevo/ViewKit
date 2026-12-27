@@ -107,7 +107,10 @@ Official builds are only the releases of:
 - [CryptoView-Releases](https://github.com/MrAurevo/CryptoView-Releases/releases/latest)
 - [GamingView-Releases](https://github.com/MrAurevo/GamingView-Releases/releases/latest)
 
-Windows 10 or 11, x64, with WebView2 (already present on an up-to-date Windows). The installers are not code-signed: SmartScreen may ask you to choose "Run anyway".
+Windows 10 or 11, x64, with WebView2 (already present on an up-to-date Windows).
+
+> [!NOTE]
+> **SmartScreen or antivirus warning?** The app is not code-signed, so Windows SmartScreen may warn about an unknown publisher, and an antivirus may flag it by mistake (false positive). Check that the file comes from the releases above and that its SHA-256 matches the one published there, then choose "More info" › "Run anyway". If it does not match, do not run it. Never turn off your antivirus for it: when in doubt, build it from source.
 
 Each release note gives the SHA-256 of its installer. Check it before running the installer:
 
@@ -182,6 +185,13 @@ The three apps used to copy about twenty files from one another, and those copie
 ## Security / Contributing
 
 Issues are welcome (bugs, ideas). Pull requests are not accepted. Security issues: see SECURITY.md (private reporting). Details in [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## Disclaimer
+
+> [!IMPORTANT]
+> **Provided as is, without warranty of any kind.** You use it at your own risk. To the extent permitted by law, the author is not liable for any damage or loss of data.
+>
+> **The only official builds are the releases linked on this page.** The author is not responsible for copies, modified versions or downloads offered anywhere else.
 
 ## License
 
