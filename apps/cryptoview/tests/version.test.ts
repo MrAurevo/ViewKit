@@ -14,3 +14,9 @@ test("la version affichée suit package.json, tauri.conf.json et Cargo.toml", ()
   assert.equal(conf.version, APP_VERSION);
   assert.equal(cargo, APP_VERSION);
 });
+
+test("la barre de titre : nom puis version, sans MX ni Mr-Aurevo-X", () => {
+  const bar = readFileSync("src/components/title-bar.tsx", "utf8").replace(/^\/(\*\*[\s\S]*?\*\/|\/.*(\r?\n\/\/.*)*)/, "");
+  assert.match(bar, /<strong>CryptoView<\/strong>\s*<span className="titlebar-version">\{APP_VERSION\}<\/span>/);
+  assert.doesNotMatch(bar, /Mr-Aurevo-X|\bMX\b/);
+});
