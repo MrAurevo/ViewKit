@@ -22,7 +22,7 @@ Articles stay in their original language (French, Dutch, German, Luxembourgish, 
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Download `org.mraurevox.PluriView-<version>.flatpak` from the releases of [Mr-Aurevo-X/PluriView-Linux](https://github.com/Mr-Aurevo-X/PluriView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
+Flatpak is the only Linux format. Download `org.mraurevox.PluriView-<version>.flatpak` from the releases of [MrAurevo/PluriView-Linux](https://github.com/MrAurevo/PluriView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
 
 ```bash
 flatpak install --user org.mraurevox.PluriView-<version>.flatpak
@@ -49,7 +49,7 @@ A local crypto journal: news, prices, coin pages and market analyses. No price p
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Download `org.mraurevox.CryptoView-<version>.flatpak` from the releases of [Mr-Aurevo-X/CryptoView-Linux](https://github.com/Mr-Aurevo-X/CryptoView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
+Flatpak is the only Linux format. Download `org.mraurevox.CryptoView-<version>.flatpak` from the releases of [MrAurevo/CryptoView-Linux](https://github.com/MrAurevo/CryptoView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
 
 ```bash
 flatpak install --user org.mraurevox.CryptoView-<version>.flatpak
@@ -76,7 +76,7 @@ The wire contract is described in [`apps/gamingview/schema/wire.schema.json`](ap
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Download `org.mraurevox.GamingView-<version>.flatpak` from the releases of [Mr-Aurevo-X/GamingView-Linux](https://github.com/Mr-Aurevo-X/GamingView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
+Flatpak is the only Linux format. Download `org.mraurevox.GamingView-<version>.flatpak` from the releases of [MrAurevo/GamingView-Linux](https://github.com/MrAurevo/GamingView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
 
 ```bash
 flatpak install --user org.mraurevox.GamingView-<version>.flatpak
