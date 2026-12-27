@@ -775,6 +775,13 @@ async fn read_fear_greed(app: tauri::AppHandle, force: bool) -> Result<MarketFil
 const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Releases";
 #[cfg(target_os = "linux")]
 const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Linux";
+/// Propriétaires acceptés pour la page de release. Les dépôts Windows passent de Mr-Aurevo-X à
+/// MrAurevo : GitHub redirige l'ancienne adresse et `html_url` porte alors le nouveau nom.
+/// Noms exacts, comparés en minuscules. Linux ne change pas.
+#[cfg(not(target_os = "linux"))]
+const RELEASE_OWNERS: &[&str] = &["mr-aurevo-x", "mraurevo"];
+#[cfg(target_os = "linux")]
+const RELEASE_OWNERS: &[&str] = &["mr-aurevo-x"];
 const GITHUB_API_HOST: &str = "api.github.com";
 
 /// Réglage partagé par toutes les apps Mr-Aurevo-X : `%LOCALAPPDATA%` sous Windows,
@@ -818,13 +825,14 @@ fn release_url_ok(raw: &str) -> bool {
     let Ok(url) = Url::parse(raw) else {
         return false;
     };
+    let repo = RELEASES_REPO.rsplit('/').next().unwrap_or_default().to_ascii_lowercase();
+    let path = url.path().to_ascii_lowercase();
     url.scheme() == "https"
         && url.host_str() == Some("github.com")
         && url.port().is_none()
-        && url.path().to_ascii_lowercase().starts_with(&format!(
-            "/{}/releases/",
-            RELEASES_REPO.to_ascii_lowercase()
-        ))
+        && RELEASE_OWNERS
+            .iter()
+            .any(|owner| path.starts_with(&format!("/{owner}/{repo}/releases/")))
 }
 
 #[derive(Serialize)]
@@ -1094,6 +1102,29 @@ mod tests {
         ));
         assert!(!super::release_url_ok(
             "https://evil.example/Mr-Aurevo-X/CryptoView-Releases/releases/x"
+        ));
+    }
+
+    /// Après le transfert du dépôt, GitHub redirige l'API et la page porte le nouveau propriétaire.
+    #[cfg(not(target_os = "linux"))]
+    #[test]
+    fn release_page_may_be_at_the_new_owner() {
+        assert!(super::release_url_ok(
+            "https://github.com/MrAurevo/CryptoView-Releases/releases/tag/v9.0.0"
+        ));
+        for bad in [
+            "https://github.com/mraurevo-x/CryptoView-Releases/releases/tag/v9.0.0",
+            "https://github.com/mr-aurevo/CryptoView-Releases/releases/tag/v9.0.0",
+            "https://github.com/evil/MrAurevo/CryptoView-Releases/releases/tag/v9.0.0",
+            "https://github.com.evil.example/MrAurevo/CryptoView-Releases/releases/tag/v9.0.0",
+            "http://github.com/MrAurevo/CryptoView-Releases/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/CryptoView/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/CryptoView-Releases/../../evil/x/releases/tag/v9.0.0",
+        ] {
+            assert!(!super::release_url_ok(bad), "{bad}");
+        }
+        assert!(super::url_shape_ok(
+            &Url::parse("https://api.github.com/repositories/123/releases/latest").unwrap()
         ));
     }
 

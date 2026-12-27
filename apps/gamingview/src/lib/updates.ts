@@ -10,7 +10,10 @@ import { checksUpdatesByDefault, releasesRepo } from "@viewkit/core";
 // (sous Linux, la vérification est opt-in et le bouton n'ouvre que la page de release).
 const REPO = releasesRepo("Mr-Aurevo-X", "GamingView");
 const RELEASES_REPO = `https://github.com/${REPO}`;
-const DOWNLOAD_PATH = new RegExp(`^/${REPO}/releases/download/(v?\\d+\\.\\d+\\.\\d+)/[^/]+$`);
+// The repositories are moving from Mr-Aurevo-X to MrAurevo: both owners are accepted, by exact name.
+// The page opened keeps the address above, which GitHub redirects.
+const OWNERS = "(?:Mr-Aurevo-X|MrAurevo)";
+const DOWNLOAD_PATH = new RegExp(`^/${OWNERS}/${REPO.split("/")[1]}/releases/download/(v?\\d+\\.\\d+\\.\\d+)/[^/]+$`);
 export const RELEASES_PAGE = `${RELEASES_REPO}/releases/latest`;
 
 export type UpdateManifest = {
