@@ -1,6 +1,6 @@
 {
   "name": "gamingview",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "license": "GPL-3.0-or-later",
   "description": "Journal local des jeux vidéo, de l'IA, de l'informatique et du matériel.",
   "private": true,

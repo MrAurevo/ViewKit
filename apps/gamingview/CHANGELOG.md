@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.4
+
+- The links to the project, the legal texts and the update check use the project's new address: github.com/MrAurevo.
+
 ## 0.9.3
 
 - The title bar shows the app name and version.
