@@ -4,9 +4,9 @@ The code is in this public repository. Installers are published on each app's pu
 
 | App | Release repository |
 |-----|--------------------|
-| PluriView | [Mr-Aurevo-X/PluriView-Releases](https://github.com/Mr-Aurevo-X/PluriView-Releases) |
-| CryptoView | [Mr-Aurevo-X/CryptoView-Releases](https://github.com/Mr-Aurevo-X/CryptoView-Releases) |
-| GamingView | [Mr-Aurevo-X/GamingView-Releases](https://github.com/Mr-Aurevo-X/GamingView-Releases) |
+| PluriView | [MrAurevo/PluriView-Releases](https://github.com/MrAurevo/PluriView-Releases) |
+| CryptoView | [MrAurevo/CryptoView-Releases](https://github.com/MrAurevo/CryptoView-Releases) |
+| GamingView | [MrAurevo/GamingView-Releases](https://github.com/MrAurevo/GamingView-Releases) |
 
 Publish only on the owner's request. The CI never publishes anything.
 
@@ -49,7 +49,7 @@ You must be logged in to `gh` (`gh auth status`).
 
 ### CryptoView
 
-CryptoView has no release script. Its update check reads the latest release of `CryptoView-Releases` through `api.github.com`, so no `latest.json` is needed. After the checks above, `npm run installer`, then create the `vX.Y.Z` release on `Mr-Aurevo-X/CryptoView-Releases` with the installer attached.
+CryptoView has no release script. Its update check reads the latest release of `CryptoView-Releases` through `api.github.com`, so no `latest.json` is needed. After the checks above, `npm run installer`, then create the `vX.Y.Z` release on `MrAurevo/CryptoView-Releases` with the installer attached.
 
 ## Android (sideloaded APK)
 

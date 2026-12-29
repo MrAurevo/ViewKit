@@ -44,10 +44,10 @@ const MAX_HISTORY_CACHE: usize = 8_000_000;
 /// Flatpak sur `GamingView-Linux` (vérification opt-in sous Linux).
 #[cfg(not(target_os = "linux"))]
 const UPDATE_URL: &str =
-    "https://github.com/Mr-Aurevo-X/GamingView-Releases/releases/latest/download/latest.json";
+    "https://github.com/MrAurevo/GamingView-Releases/releases/latest/download/latest.json";
 #[cfg(target_os = "linux")]
 const UPDATE_URL: &str =
-    "https://github.com/Mr-Aurevo-X/GamingView-Linux/releases/latest/download/latest.json";
+    "https://github.com/MrAurevo/GamingView-Linux/releases/latest/download/latest.json";
 const UPDATE_HOSTS: [&str; 3] = [
     "github.com",
     "release-assets.githubusercontent.com",
@@ -220,7 +220,7 @@ fn client() -> Result<reqwest::Client, String> {
         .user_agent(concat!(
             "GamingView/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/Mr-Aurevo-X/ViewKit)"
+            " (+https://github.com/MrAurevo/ViewKit)"
         ))
         .build()
         .map_err(|_| "Client indisponible".to_string())
@@ -1100,7 +1100,7 @@ async fn check_update() -> UpdateCheck {
         .user_agent(concat!(
             "GamingView/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/Mr-Aurevo-X/ViewKit)"
+            " (+https://github.com/MrAurevo/ViewKit)"
         ))
         .build()
     else {
@@ -1356,7 +1356,7 @@ mod tests {
             )
             .unwrap()
         ));
-        assert!(!update_url_ok(&Url::parse("http://github.com/Mr-Aurevo-X/GamingView-Releases/releases/latest/download/latest.json").unwrap()));
+        assert!(!update_url_ok(&Url::parse("http://github.com/MrAurevo/GamingView-Releases/releases/latest/download/latest.json").unwrap()));
         assert!(!update_url_ok(
             &Url::parse("https://example.com/latest.json").unwrap()
         ));
@@ -1368,9 +1368,9 @@ mod tests {
     #[test]
     fn update_manifest_matches_the_platform() {
         #[cfg(target_os = "linux")]
-        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/GamingView-Linux/"));
+        assert!(super::UPDATE_URL.starts_with("https://github.com/MrAurevo/GamingView-Linux/"));
         #[cfg(not(target_os = "linux"))]
-        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/GamingView-Releases/"));
+        assert!(super::UPDATE_URL.starts_with("https://github.com/MrAurevo/GamingView-Releases/"));
         assert!(!super::UPDATE_URL.ends_with(".exe"));
         assert_eq!(super::CHANNEL, if cfg!(target_os = "linux") { "flatpak" } else if cfg!(target_os = "android") { "manual" } else { "github" });
     }
