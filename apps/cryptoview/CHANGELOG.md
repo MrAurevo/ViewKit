@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.6
+
+- Without Internet, the journal stays on screen with the offline notice, however old the last copy is. Before, a failed
+  reading could replace the saved copy with an empty one and leave the screen blank.
+- The price texts now say that the button can read prices again after 30 seconds.
+
 ## 0.5.5
 
 - The links to the project, the legal texts and the update check use the project's new address: github.com/MrAurevo.
