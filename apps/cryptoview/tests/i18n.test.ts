@@ -45,3 +45,14 @@ test("chaque acteur et chaque terme du glossaire a un texte anglais", () => {
   for (const actor of ACTORS) assert.ok(ACTOR_BLURB_EN[actor.id], actor.id);
   for (const entry of GLOSSARY) assert.ok(GLOSSARY_EN[entry.id]?.definition, entry.id);
 });
+
+test("les textes des cours donnent le délai du bouton « Relire les cours »", () => {
+  const rust = readFileSync("src-tauri/src/lib.rs", "utf8");
+  const seconds = /const FORCE_MIN_SECS: u64 = (\d+);/.exec(rust)?.[1];
+  assert.ok(seconds);
+  for (const ui of ["fr", "en"] as const) {
+    for (const key of ["mkLede", "charterMarket"] as const) {
+      assert.match(t(ui, key), new RegExp(`${seconds} (secondes|seconds)`), `${ui} ${key}`);
+    }
+  }
+});

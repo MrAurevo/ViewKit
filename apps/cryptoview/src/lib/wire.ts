@@ -8,7 +8,6 @@ import { looksLikeFeed, parseFeed } from "./rss";
 import type { FeedConfig, SourceHealth, WireItem, WirePayload } from "./types";
 
 const TTL_MS = 10 * 60 * 1000;
-const STALE_MS = 6 * 60 * 60 * 1000;
 const WINDOW_DAYS = 14;
 
 /** `key` : empreinte des sources lues (absente dans les caches d'avant la 0.3). */
@@ -124,31 +123,43 @@ function empty(now: number, notice: string): WirePayload {
   };
 }
 
+/** Aucun sujet alors qu'une source d'actualité devait en donner : c'est une coupure, pas un journal. */
+function nothingRead(payload: WirePayload, feeds: FeedConfig[]): boolean {
+  return payload.stories.length === 0 && (payload.analyses.length === 0 || feeds.some((feed) => feed.desk !== "analyses"));
+}
+
+function newest(left: CacheEntry | null, right: CacheEntry | null): CacheEntry | null {
+  if (!left) return right;
+  if (!right) return left;
+  return right.at > left.at ? right : left;
+}
+
 export async function loadWire(force = false, feeds: FeedConfig[] = FEEDS): Promise<WirePayload> {
   const now = Date.now();
   const key = feedsKey(feeds);
   if (!force && memory && memory.key === key && now - memory.at < TTL_MS) return memory.payload;
-  const disk = memory ? null : await readDisk();
+  const disk = await readDisk();
   if (!force && disk && disk.key === key && now - disk.at < TTL_MS) {
     memory = disk;
     return disk.payload;
   }
+  // Hors ligne, la dernière copie reste affichée, quel que soit son âge et même si la liste de flux a changé : mieux vaut elle que rien.
+  const fallback = newest(disk, memory);
   try {
     const payload = await collect(now, feeds);
-    if (payload.stories.length === 0 && disk && now - disk.at < STALE_MS) {
-      return { ...disk.payload, stale: true, notice: "Flux indisponibles. Dernière lecture conservée." };
+    if (nothingRead(payload, feeds)) {
+      // Hors ligne, chaque flux répond en erreur : ce résultat vide n'est ni gardé en mémoire ni écrit sur le disque.
+      if (fallback && feeds.length > 0) {
+        return { ...fallback.payload, stale: true, notice: "Flux indisponibles. Dernière lecture conservée." };
+      }
+      return { ...payload, stale: feeds.length > 0 };
     }
     const entry = { at: now, key, payload };
     memory = entry;
     await writeDisk(entry);
     return payload;
   } catch {
-    if (disk && now - disk.at < STALE_MS) {
-      return { ...disk.payload, stale: true, notice: "Lecture impossible. Dernière copie conservée." };
-    }
-    if (memory && now - memory.at < STALE_MS) {
-      return { ...memory.payload, stale: true, notice: "Lecture impossible. Dernière copie conservée." };
-    }
+    if (fallback) return { ...fallback.payload, stale: true, notice: "Lecture impossible. Dernière copie conservée." };
     return empty(now, "Aucune source n'a répondu.");
   }
 }
